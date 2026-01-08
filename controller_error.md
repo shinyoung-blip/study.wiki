@@ -5,7 +5,7 @@ sudo apt update
 sudo apt install ros-$ROS_DISTRO-ros2-control ros-$ROS_DISTRO-ros2-controllers
 ```
 
-# 제어 플러그인 설치
+## 제어 플러그인 설치
 ```
 # 패키지 리스트 업데이트
 sudo apt update
