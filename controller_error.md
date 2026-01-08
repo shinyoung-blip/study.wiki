@@ -83,8 +83,8 @@ ros2 run controller_manager spawner joint_trajectory_controller --controller-man
 
 ***
 ## 그럼에도 불구하고, 조인트를 움직여도 로봇이 반응하지 않을 때의 해결법
-- 플러그인 코드 검색 : 'grep -n "plugin" src/motoman_description/urdf/gp250.urdf.xacro'
+- 플러그인 코드 검색 : `grep -n "plugin" src/motoman_description/urdf/gp250.urdf.xacro`
 
-- 제어 패키지 설치 : 'sudo apt install ros-humble-ign-ros2-control'
+- 제어 패키지 설치 : `sudo apt install ros-humble-ign-ros2-control`
 
-- 브릿지 실행 : 'ros2 run ros_gz_bridge parameter_bridge/model/motoman_gp250/joint_state@sensor_msgs/msg/JointState[ignition.msgs.Model'
+- 브릿지 실행 : `ros2 run ros_gz_bridge parameter_bridge/model/motoman_gp250/joint_state@sensor_msgs/msg/JointState[ignition.msgs.Model`
