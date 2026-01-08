@@ -5,6 +5,22 @@ sudo apt update
 sudo apt install ros-$ROS_DISTRO-ros2-control ros-$ROS_DISTRO-ros2-controllers
 ```
 
+# 제어 플러그인 설치
+```
+# 패키지 리스트 업데이트
+sudo apt update
+
+# 가제보용 ROS 2 컨트롤 플러그인 설치 (Humble 버전 기준)
+sudo apt install ros-humble-ign-ros2-control
+```
+> 가제보가 로봇을 움직이려고 **"근육(ros2_control)"**을 사용하려는데, 정작 그 근육을 움직이는 프로그램(라이브러리)이 도커에 설치되지 않아서 발생한 것
+
+## 컨트롤러 관련 패키지 설치
+```
+sudo apt update
+sudo apt install ros-humble-joint-state-broadcaster ros-humble-joint-trajectory-controller
+```
+
 ## 환경 설정(source) 확인
 ```
 # ROS2 기본 경로 설정
@@ -54,3 +70,13 @@ ros2 control load_controller --set-state active joint_state_broadcaster
 # 2. 컨트롤러 로드
 ros2 control load_controller --set-state active joint_trajectory_controller
 ```
+
+## 로봇 동작시키기
+```
+# 1. 브로드캐스터 실행
+ros2 run controller_manager spawner joint_state_broadcaster --controller-manager /controller_manager
+
+# 2. 트래젝토리 컨트롤러 실행
+ros2 run controller_manager spawner joint_trajectory_controller --controller-manager /controller_manager
+```
+> 마지막은 컨트롤러 매니저의 경로
