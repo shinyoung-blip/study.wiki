@@ -2,6 +2,7 @@
 ### yml 보고 컨테이너 생성 및 실행	
 ```docker-compose up```
 > 중지되었던 컨테이너를 다시 실행합니다. 기존 데이터와 설정이 유지됩니다.   
+
 > 기존의 컨테이너와 겹치면, conflict 에러 발생 -> docker-comose down & up 또는 docker start [이름] 으로 해결 가능
 
 ### 코드를 수정했을 때	
