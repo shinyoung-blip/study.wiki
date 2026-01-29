@@ -19,6 +19,9 @@
 - 헤맸던 점: git add 시 "파일이 없다"는 에러(fatal: pathspec...) 발생.   
 - 해결: yolo_project/yolo_project/... 처럼 폴더가 중첩되어 생기는 구조를 파악하고, 터미널 위치(pwd)에 따른 상대 경로 개념을 명확히 함. find 명령어로 파일의 실제 위치를 추적하는 법을 익혔습니다.
 ```
+# 내 위치 확인
+pwd
+
 # 이름으로 검색
 find . -name "docker-compose_yolo.yml"
 
@@ -27,6 +30,12 @@ find . -name "*yolo*"
 
 # 파이썬 파일(.py)을 전부 다 찾아라.
 find . -name "*.py"
+
+# 하위 폴더까지 다 뒤져서 목록 만들기
+ls -R | grep docker-compose_yolo.yml
+
+# 와일드카드(*)로 비슷한 이름 다 찾기
+find . -name "*yolo*"
 ```
 ### 4. 도커 볼륨(Volumes)의 마법
 - 헤맸던 점: 도커에서 만든 결과물이 왜 내 맥북 폴더에 생기는지, 혹은 도커가 내 맥북 파일을 덮어쓰지는 않는지에 대한 걱정.   
